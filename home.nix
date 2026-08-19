@@ -44,6 +44,14 @@
     google-chrome
     (cozy.overrideAttrs (oldAttrs : {
       src = inputs.cozy;
+      nativeBuildInputs = (oldAttrs.nativeBuildInputs or []) ++ [
+        python3Packages.inject
+        blueprint-compiler
+      ];
+      propagatedBuildInputs = (oldAttrs.propagatedBuildInputs or []) ++ [
+        python3Packages.inject
+        python3Packages.pillow
+      ];
     }))
     inputs.tmux-paste.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.debug-files.packages.${pkgs.stdenv.hostPlatform.system}.default
