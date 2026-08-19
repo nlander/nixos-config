@@ -33,6 +33,22 @@
         "type": "github"
       }
     },
+    "cozy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760902178,
+        "narHash": "sha256-1nLpRNqv24BnnStzdTr67l/7WLatiaG1rip/kjvtdiE=",
+        "owner": "geigi",
+        "repo": "cozy",
+        "rev": "a4ee50d1cf1aa3ae955d8b9a4e1bd6ae2d3924c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "geigi",
+        "repo": "cozy",
+        "type": "github"
+      }
+    },
     "bazel-rules": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -662,6 +678,7 @@
     },
     "root": {
       "inputs": {
+        "cozy": "cozy",
         "debug-files": "debug-files",
         "home-manager": "home-manager",
         "hyprland": "hyprland",

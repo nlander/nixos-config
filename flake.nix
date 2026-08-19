@@ -16,6 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    cozy = {
+      url = "github:geigi/cozy";
+      flake = false;
+    };
+
     tmux-paste.url = "github:nlander/tmux-paste";
     debug-files.url = "github:nlander/debug-files";
   };
