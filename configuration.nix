@@ -73,6 +73,7 @@
   hardware.sane = {
     enable = true;
     extraBackends = [ pkgs.sane-airscan ];
+    brscan4.enable = true;
   };
 
   # Enable sound.
