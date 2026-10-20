@@ -38,6 +38,7 @@
   home.packages = with pkgs; [
     simple-scan
     xsane
+    img2pdf
     wl-clipboard
     evtest
     gimp
