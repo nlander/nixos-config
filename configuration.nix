@@ -69,6 +69,12 @@
     drivers = [ pkgs.gutenprint pkgs.hplip ];
   };
 
+  # Enable scanning
+  hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan ];
+  };
+
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
