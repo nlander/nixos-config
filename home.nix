@@ -37,6 +37,7 @@
   # environment.
   home.packages = with pkgs; [
     simple-scan
+    skanlite
     wl-clipboard
     evtest
     gimp
