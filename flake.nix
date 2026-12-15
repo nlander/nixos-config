@@ -27,13 +27,6 @@
 
   outputs = { self, nixpkgs, ... }@inputs:
   let
-    configuredNixpkgs = import nixpkgs {
-      system = "x86_64-linux";
-      config = {
-        allowUnfree = true;
-        problems.handlers = { "gtk+".broken = "ignore"; };
-      };
-    };
     mkSystem = systemParameters: nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs systemParameters; };
       modules = [
@@ -41,9 +34,6 @@
         inputs.home-manager.nixosModules.default
         {
           nixpkgs.config.allowUnfree = true;
-          nixpkgs.config.problems.handlers = {
-            "gtk+".broken = "ignore";
-          };
           nixpkgs.overlays = [ inputs.nur.overlays.default ];
           # Home Manager
           home-manager = {
@@ -59,7 +49,6 @@
       ];
     };
   in {
-    legacyPackages.x86_64-linux = configuredNixpkgs;
     nixosConfigurations = {
       lemur-gnome = mkSystem { windowManager = "gnome"; machine = "lemur"; };
       legion-gnome = mkSystem { windowManager = "gnome"; machine = "legion"; };
