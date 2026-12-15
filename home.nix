@@ -36,8 +36,7 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
-    simple-scan
-    xsane
+    sane-backends
     img2pdf
     wl-clipboard
     evtest
